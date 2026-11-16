@@ -7,6 +7,9 @@
    1. Design Tokens & CSS Variables
    -------------------------------------------------------------------------- */
 :root {
+  /* Modern Web Guidance: Opt-in to native keyword interpolation (animate-to-intrinsic-sizes) */
+  interpolate-size: allow-keywords;
+
   /* --- פלטת צבעים ירושלמית (100% Light Theme) --- */
   --color-bg-base: #FDFBF7;         /* שמנת-אבן רגוע, רקע ראשי */
   --color-bg-subtle: #FAF8F5;       /* גוון קלף עדין למקטעים מתחלפים */
@@ -163,6 +166,18 @@ a {
   color: inherit;
   text-decoration: none;
   transition: color var(--transition-fast);
+}
+
+/* --------------------------------------------------------------------------
+   Modern Web Guidance: Typography & Text Balancing (improve-text-layout-and-legibility)
+   -------------------------------------------------------------------------- */
+h1, h2, h3, h4, h5, h6,
+.hero-title, .section-title, .modal-title, .accordion-title {
+  text-wrap: balance;
+}
+
+p, blockquote, li, .hero-description, .section-subtitle, .product-description {
+  text-wrap: pretty;
 }
 
 /* --------------------------------------------------------------------------
@@ -1430,6 +1445,9 @@ a {
   display: flex;
   flex-direction: column;
   transition: all var(--transition-normal);
+  /* Modern Web Guidance: CSS Content Containment (performance) */
+  content-visibility: auto;
+  contain-intrinsic-size: auto 650px;
 }
 
 .product-card:hover {
@@ -2460,6 +2478,39 @@ a {
 }
 
 /* --- Modals (General) --- */
+/* Modern Web Guidance: Native <dialog> & Light Dismiss (dialog, light-dismiss-a-dialog) */
+dialog.modal-dialog-native {
+  position: fixed;
+  inset: 0;
+  margin: auto;
+  padding: 1rem;
+  border: none;
+  background: transparent;
+  max-width: 95vw;
+  max-height: 95vh;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  z-index: 10000;
+  overflow: visible;
+}
+
+dialog.modal-dialog-native[open] {
+  display: flex;
+}
+
+dialog:modal {
+  overscroll-behavior: contain;
+}
+
+dialog::backdrop {
+  overflow: hidden;
+  overscroll-behavior: contain;
+  background-color: rgba(30, 27, 24, 0.65);
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+}
+
 .modal-overlay {
   position: fixed;
   inset: 0;
@@ -4913,9 +4964,41 @@ a {
   transition: border-color var(--transition-fast), box-shadow var(--transition-fast);
 }
 
-.accordion-card.open {
+.accordion-card.open,
+details.accordion-card[open] {
   border-color: var(--color-gold-primary);
   box-shadow: 0 4px 14px rgba(197, 160, 89, 0.14);
+}
+
+details.accordion-card > summary.accordion-header-btn {
+  list-style: none;
+  cursor: pointer;
+  user-select: none;
+}
+
+details.accordion-card > summary.accordion-header-btn::-webkit-details-marker {
+  display: none;
+}
+
+details.accordion-card[open] .chevron-indicator {
+  transform: rotate(180deg);
+}
+
+/* Modern Web Guidance: animate-to-intrinsic-sizes on ::details-content */
+details.accordion-card::details-content {
+  interpolate-size: allow-keywords;
+  overflow: clip;
+  contain: layout;
+}
+
+details.accordion-card:not([open])::details-content {
+  block-size: 0;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  details.accordion-card::details-content {
+    transition: block-size 0.3s ease-in-out, content-visibility 0.3s allow-discrete;
+  }
 }
 
 .accordion-header-btn {

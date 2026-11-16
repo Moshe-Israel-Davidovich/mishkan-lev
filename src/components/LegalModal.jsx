@@ -1,27 +1,32 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import { X, ShieldCheck, Printer, Send, CheckCircle2 } from 'lucide-react';
 import { defaultLegalContent } from '../data/legalContent';
 import { siteConfig } from '../config';
 import { WhatsAppIcon } from './Icons';
 
 export function LegalModal({ activeDocId, onClose, onSelectDoc }) {
+  const dialogRef = useRef(null);
   const [cancelName, setCancelName] = useState('');
   const [cancelContact, setCancelContact] = useState('');
   const [cancelOrder, setCancelOrder] = useState('');
   const [cancelReason, setCancelReason] = useState('');
   const [cancelSent, setCancelSent] = useState(false);
 
-  // סגירה במקש Escape (WCAG 2.1.2)
+  // Modern Web Guidance: native <dialog> with showModal() and declarative light-dismiss
   useEffect(() => {
-    if (!activeDocId) return;
-    const handleKeyDown = (e) => {
-      if (e.key === 'Escape') {
-        onClose();
+    const dialog = dialogRef.current;
+    if (!dialog) return;
+
+    if (activeDocId) {
+      if (!dialog.open) {
+        dialog.showModal();
       }
-    };
-    window.addEventListener('keydown', handleKeyDown);
-    return () => window.removeEventListener('keydown', handleKeyDown);
-  }, [activeDocId, onClose]);
+    } else {
+      if (dialog.open) {
+        dialog.close();
+      }
+    }
+  }, [activeDocId]);
 
   if (!activeDocId) return null;
 
@@ -37,6 +42,25 @@ export function LegalModal({ activeDocId, onClose, onSelectDoc }) {
 
   const handlePrint = () => {
     window.print();
+  };
+
+  // Fallback for browsers without native closedby="any" support
+  const handleDialogClick = (e) => {
+    const dialog = dialogRef.current;
+    if (!dialog) return;
+    if (e.target !== dialog) return;
+
+    const rect = dialog.getBoundingClientRect();
+    const isInside = (
+      rect.top <= e.clientY &&
+      e.clientY <= rect.top + rect.height &&
+      rect.left <= e.clientX &&
+      e.clientX <= rect.left + rect.width
+    );
+
+    if (!isInside) {
+      onClose();
+    }
   };
 
   const handleSendCancellationWa = (e) => {
@@ -66,20 +90,20 @@ export function LegalModal({ activeDocId, onClose, onSelectDoc }) {
   };
 
   return (
-    <div
-      className="modal-overlay"
-      role="dialog"
-      aria-modal="true"
-      aria-label={currentDoc.title}
+    <dialog
+      ref={dialogRef}
+      className="modal-dialog-native"
+      closedby="any"
+      aria-labelledby="legal-modal-title"
+      onClick={handleDialogClick}
+      onClose={onClose}
     >
-      <div className="modal-backdrop" onClick={onClose} />
-
       <div className="modal-card legal-modal-card">
         
         {/* Header */}
         <div className="modal-header">
           <div className="legal-header-titles">
-            <h2 className="modal-title">{currentDoc.title}</h2>
+            <h2 id="legal-modal-title" className="modal-title">{currentDoc.title}</h2>
             <p className="legal-doc-subtitle">{currentDoc.subtitle}</p>
           </div>
 
@@ -98,22 +122,22 @@ export function LegalModal({ activeDocId, onClose, onSelectDoc }) {
               type="button"
               className="modal-close-btn"
               onClick={onClose}
-              aria-label="סגור חלון מסמכים משפטיים"
+              aria-label="סגור חלונית נהלים"
             >
               <X size={20} />
             </button>
           </div>
         </div>
 
-        {/* Tab selection */}
-        <div className="legal-tabs-bar" role="tablist">
+        {/* Navigation Tabs between legal docs */}
+        <div className="legal-tabs-bar" role="tablist" aria-label="לשוניות מסמכים משפטיים">
           {docTabs.map((tab) => (
             <button
               key={tab.id}
               type="button"
               role="tab"
-              aria-selected={tab.id === activeDocId}
-              className={`legal-tab-btn ${tab.id === activeDocId ? 'active' : ''}`}
+              aria-selected={activeDocId === tab.id}
+              className={`legal-tab-btn ${activeDocId === tab.id ? 'active' : ''}`}
               onClick={() => onSelectDoc(tab.id)}
             >
               {tab.label}
@@ -121,49 +145,52 @@ export function LegalModal({ activeDocId, onClose, onSelectDoc }) {
           ))}
         </div>
 
-        {/* Body content */}
+        {/* Content Body */}
         <div className="modal-body legal-modal-body">
-          <div className="legal-meta-bar">
-            <span>עודכן לאחרונה: {currentDoc.lastUpdated || 'נובמבר 2026'}</span>
-            <span>תאימות מלאה: חוק הגנת הצרכן (מכר מרחוק) ותקן נגישות ת"י 5568 AA</span>
-          </div>
-
-          {/* טופס הודעת ביטול עסקה דיגיטלי (דרישת תיקון חוק הגנת הצרכן) */}
+          
+          {/* טופס ייעודי לביטול עסקה כחוק בלשונית ביטול */}
           {activeDocId === 'cancellation' && (
-            <div className="cancellation-quick-form-card" aria-label="טופס דיגיטלי להודעת ביטול עסקה">
-              <div className="cancellation-form-header">
-                <h4>טופס דיגיטלי להודעת ביטול עסקה (לפי חוק הגנת הצרכן)</h4>
-                <p>ניתן למסור הודעת ביטול בטופס מהיר זה, ב-WhatsApp או בדוא"ל. מענה יינתן בהקדם.</p>
-              </div>
+            <div className="cancellation-form-card">
+              <h3 className="cancellation-form-title">
+                טופס מקוון להודעה על ביטול עסקה (חוק הגנת הצרכן)
+              </h3>
+              <p className="cancellation-form-desc">
+                בהתאם לתיקון לחוק הגנת הצרכן, באפשרותך לשלוח הודעת ביטול ישירה ומהירה בוואטסאפ או בדוא"ל בלחיצה אחת:
+              </p>
 
               {cancelSent ? (
-                <div className="cancellation-success-toast">
-                  <CheckCircle2 size={20} color="#2E7D32" />
-                  <span>הודעת הביטול הוכנה ונשלחה בהצלחה! ניצור עמך קשר להסדרת ההחזר.</span>
+                <div className="cancel-success-box">
+                  <CheckCircle2 size={24} className="cancel-success-icon" />
+                  <div>
+                    <strong>הודעת הביטול הוכנה ונשלחה בהצלחה!</strong>
+                    <p>נציג שירות הלקוחות יחזור אליך בהקדם לאישור קבלת הפנייה והשלמת הזיכוי.</p>
+                  </div>
                 </div>
               ) : (
-                <form className="cancellation-form-fields" onSubmit={handleSendCancellationWa}>
-                  <div className="cancel-inputs-grid">
+                <form className="cancellation-form" onSubmit={handleSendCancellationWa}>
+                  <div className="cancel-form-grid">
                     <div className="cancel-field">
                       <label htmlFor="cancel-name">שם מלא *</label>
                       <input
                         id="cancel-name"
                         type="text"
                         required
+                        autoComplete="name"
+                        placeholder="ישראל ישראלי"
                         value={cancelName}
                         onChange={(e) => setCancelName(e.target.value)}
-                        placeholder="שם פרטי ומשפחה"
                       />
                     </div>
                     <div className="cancel-field">
-                      <label htmlFor="cancel-contact">טלפון או דוא"ל לחזרה *</label>
+                      <label htmlFor="cancel-contact">טלפון או אימייל *</label>
                       <input
                         id="cancel-contact"
                         type="text"
                         required
+                        autoComplete="tel"
+                        placeholder="050-0000000 / email@domain.com"
                         value={cancelContact}
                         onChange={(e) => setCancelContact(e.target.value)}
-                        placeholder="050-0000000 / email@example.com"
                       />
                     </div>
                     <div className="cancel-field">
@@ -171,32 +198,31 @@ export function LegalModal({ activeDocId, onClose, onSelectDoc }) {
                       <input
                         id="cancel-order"
                         type="text"
+                        placeholder="לדוגמה: תליון כתר / תאריך 15.02"
                         value={cancelOrder}
                         onChange={(e) => setCancelOrder(e.target.value)}
-                        placeholder="למשל: תאריך ביצוע ההזמנה"
+                      />
+                    </div>
+                    <div className="cancel-field">
+                      <label htmlFor="cancel-reason">סיבת ביטול או הערות (לא חובה)</label>
+                      <input
+                        id="cancel-reason"
+                        type="text"
+                        placeholder="פירוט חופשי לבקשתך"
+                        value={cancelReason}
+                        onChange={(e) => setCancelReason(e.target.value)}
                       />
                     </div>
                   </div>
 
-                  <div className="cancel-field full-width">
-                    <label htmlFor="cancel-reason">סיבת הביטול / הערות (אופציונלי)</label>
-                    <input
-                      id="cancel-reason"
-                      type="text"
-                      value={cancelReason}
-                      onChange={(e) => setCancelReason(e.target.value)}
-                      placeholder="חרטה / פגם / אי-התאמה"
-                    />
-                  </div>
-
-                  <div className="cancel-actions-row">
+                  <div className="cancel-form-actions">
                     <button
-                      type="button"
+                      type="submit"
                       className="btn-cancel-wa"
-                      onClick={handleSendCancellationWa}
+                      title="שליחת הודעת ביטול ישירה בוואטסאפ"
                     >
                       <WhatsAppIcon size={18} />
-                      <span>שליחת הודעת ביטול ב-WhatsApp</span>
+                      <span>שליחה מהירה ב-WhatsApp</span>
                     </button>
                     <button
                       type="button"
@@ -238,6 +264,6 @@ export function LegalModal({ activeDocId, onClose, onSelectDoc }) {
         </div>
 
       </div>
-    </div>
+    </dialog>
   );
 }

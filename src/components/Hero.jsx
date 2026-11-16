@@ -172,6 +172,10 @@ export function Hero() {
               alt={activeItem.alt}
               className="hero-main-img hero-moving-img"
               loading="eager"
+              fetchPriority="high"
+              decoding="async"
+              width="800"
+              height="600"
             />
           </div>
 

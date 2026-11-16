@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import {
   X, Lock, ShieldCheck, Settings, Package, ShoppingBag,
   FileText, Key, Check, AlertTriangle, Plus, Trash2, Edit2,
@@ -73,6 +73,39 @@ export function AdminDashboardModal() {
     legalContent[selectedLegalKey]?.sections || []
   );
   const [legalSaved, setLegalSaved] = useState(false);
+  const dialogRef = useRef(null);
+
+  useEffect(() => {
+    const dialog = dialogRef.current;
+    if (!dialog) return;
+    if (isAdminModalOpen) {
+      if (!dialog.open) {
+        dialog.showModal();
+      }
+    } else {
+      if (dialog.open) {
+        dialog.close();
+      }
+    }
+  }, [isAdminModalOpen]);
+
+  const handleDialogClick = (e) => {
+    const dialog = dialogRef.current;
+    if (!dialog) return;
+    if (e.target !== dialog) return;
+
+    const rect = dialog.getBoundingClientRect();
+    const isInside = (
+      rect.top <= e.clientY &&
+      e.clientY <= rect.top + rect.height &&
+      rect.left <= e.clientX &&
+      e.clientX <= rect.left + rect.width
+    );
+
+    if (!isInside) {
+      setIsAdminModalOpen(false);
+    }
+  };
 
   if (!isAdminModalOpen) return null;
 
@@ -157,9 +190,14 @@ export function AdminDashboardModal() {
   };
 
   return (
-    <div className="modal-overlay" role="dialog" aria-modal="true" aria-label="פאנל ניהול חנות">
-      <div className="modal-backdrop" onClick={() => setIsAdminModalOpen(false)} />
-
+    <dialog
+      ref={dialogRef}
+      className="modal-dialog-native"
+      closedby="any"
+      aria-labelledby="admin-modal-title"
+      onClick={handleDialogClick}
+      onClose={() => setIsAdminModalOpen(false)}
+    >
       <div className="modal-card admin-modal-card">
         
         {/* Header */}
@@ -167,7 +205,7 @@ export function AdminDashboardModal() {
           <div className="admin-header-title-box">
             <ShieldCheck size={24} className="admin-icon-gold" />
             <div>
-              <h2 className="modal-title">פאנל ניהול ושליטה — משכן לב</h2>
+              <h2 id="admin-modal-title" className="modal-title">פאנל ניהול ושליטה — משכן לב</h2>
               <span className="admin-sub">ניהול תכנים, מוצרים, תשלום ב-Bit ומסד נתונים מאובטח</span>
             </div>
           </div>
@@ -217,6 +255,9 @@ export function AdminDashboardModal() {
                   type="password"
                   required
                   autoFocus
+                  autoComplete="current-password"
+                  enterKeyHint="done"
+                  spellCheck="false"
                   className="form-input"
                   placeholder="הזן סיסמה..."
                   value={loginPassword}
@@ -930,10 +971,14 @@ export function AdminDashboardModal() {
                   )}
 
                   <div className="form-group">
-                    <label className="form-label">סיסמה נוכחית</label>
+                    <label htmlFor="admin-change-current" className="form-label">סיסמה נוכחית</label>
                     <input
+                      id="admin-change-current"
                       type="password"
                       required
+                      autoComplete="current-password"
+                      enterKeyHint="next"
+                      spellCheck="false"
                       className="form-input"
                       value={currentPass}
                       onChange={(e) => setCurrentPass(e.target.value)}
@@ -941,10 +986,14 @@ export function AdminDashboardModal() {
                   </div>
 
                   <div className="form-group">
-                    <label className="form-label">סיסמה חדשה (לפחות 8 תווים, אות ומספר)</label>
+                    <label htmlFor="admin-change-new" className="form-label">סיסמה חדשה (לפחות 8 תווים, אות ומספר)</label>
                     <input
+                      id="admin-change-new"
                       type="password"
                       required
+                      autoComplete="new-password"
+                      enterKeyHint="next"
+                      spellCheck="false"
                       className="form-input"
                       value={newPass}
                       onChange={(e) => setNewPass(e.target.value)}
@@ -952,10 +1001,14 @@ export function AdminDashboardModal() {
                   </div>
 
                   <div className="form-group">
-                    <label className="form-label">אימות סיסמה חדשה</label>
+                    <label htmlFor="admin-change-confirm" className="form-label">אימות סיסמה חדשה</label>
                     <input
+                      id="admin-change-confirm"
                       type="password"
                       required
+                      autoComplete="new-password"
+                      enterKeyHint="done"
+                      spellCheck="false"
                       className="form-input"
                       value={confirmPass}
                       onChange={(e) => setConfirmPass(e.target.value)}
@@ -993,6 +1046,6 @@ export function AdminDashboardModal() {
         )}
 
       </div>
-    </div>
+    </dialog>
   );
 }

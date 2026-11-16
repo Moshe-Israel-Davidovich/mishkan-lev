@@ -111,6 +111,9 @@ export function ProductCard({ product }) {
             alt={`${product.name} - תצוגה ${currentImageIndex + 1}`}
             className="product-image moving-image"
             loading="lazy"
+            decoding="async"
+            width="600"
+            height="600"
           />
 
           {/* חיצי מעבר ידני */}
