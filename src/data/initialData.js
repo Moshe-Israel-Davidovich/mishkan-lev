@@ -139,6 +139,99 @@ export const INITIAL_PRODUCTS = [
       "/images/products/gold_crown_sunlight.jpg",
       "/images/products/gold_crown_wide.jpg"
     ]
+  },
+  {
+    id: "gold-jerusalem-ring",
+    name: 'טבעת זהב "חומות המקדש"',
+    subtitle: 'טבעת ציפוי זהב 18K בעיצוב חומות ירושלים ושער המקדש',
+    price: 40,
+    originalPrice: null,
+    category: "טבעות",
+    categorySlug: "rings",
+    material: "ציפוי זהב 18K עמיד בגימור מוקפד",
+    dimensions: "מידה מתכווננת להתאמה נוחה",
+    description: 'טבעת מוזהבת מרשימה המקיפה את האצבע בחומות ירושלים ובחזית בית המקדש. עיצוב ייחודי המתאים לענידה יומיומית או לשבת ומועד.',
+    badge: "חדש בקולקציה ✨",
+    inStock: true,
+    rating: 5.0,
+    reviewsCount: 0,
+    images: [
+      "/images/products/gold_ring_wood.jpg",
+      "/images/products/gold_ring_wheat.jpg",
+      "/images/products/gold_ring_stone.jpg",
+      "/images/products/gold_ring_wide.jpg",
+      "/images/products/gold_ring_olive_wide.jpg",
+      "/images/products/rings_pair_wide.jpg"
+    ]
+  },
+  {
+    id: "silver-jerusalem-ring",
+    name: 'טבעת כסף "חומות המקדש"',
+    subtitle: 'טבעת כסף בעיצוב חומות ירושלים ושער המקדש',
+    price: 25,
+    originalPrice: null,
+    category: "טבעות",
+    categorySlug: "rings",
+    material: "כסף סטרלינג 925 בגימור מבריק",
+    dimensions: "מידה מתכווננת להתאמה נוחה",
+    description: 'טבעת כסף אצילית בעיצוב תבליט של חומות ירושלים ושער המקדש. שילוב עדין של קדושה, מסורת ונוכחות.',
+    badge: "חדש בקולקציה ✨",
+    inStock: true,
+    rating: 5.0,
+    reviewsCount: 0,
+    images: [
+      "/images/products/silver_ring_pomegranate.jpg",
+      "/images/products/silver_ring_slate.jpg",
+      "/images/products/silver_ring_stone.jpg",
+      "/images/products/silver_ring_wide.jpg",
+      "/images/products/rings_pair_wide.jpg"
+    ]
+  },
+  {
+    id: "gold-temple-pin",
+    name: 'סיכת דש זהב "שער המקדש"',
+    subtitle: 'סיכת חליפה ובגד בציפוי זהב עם תבליט בית המקדש',
+    price: 10,
+    originalPrice: null,
+    category: "סיכות דש",
+    categorySlug: "pins",
+    material: "ציפוי זהב 18K עם סוגר איכותי לבגד",
+    dimensions: 'גובה כ-2.2 ס"מ | רוחב כ-2.2 ס"מ',
+    description: 'סיכת דש מהודרת וממלכתית בצורת חזית בית המקדש וחומותיו. מתאימה לענידה על דש חליפה, ז׳קט, מעיל או תיק.',
+    badge: "נבחרת הציבור ✨",
+    inStock: true,
+    rating: 5.0,
+    reviewsCount: 0,
+    images: [
+      "/images/products/gold_pin_stone.jpg",
+      "/images/products/gold_pin_blossom.jpg",
+      "/images/products/gold_pin_cushion.jpg",
+      "/images/products/gold_pin_wide.jpg",
+      "/images/products/pins_pair_wide.jpg"
+    ]
+  },
+  {
+    id: "silver-temple-pin",
+    name: 'סיכת דש כסף "שער המקדש"',
+    subtitle: 'סיכת חליפה ובגד בגימור כסף עם תבליט בית המקדש',
+    price: 10,
+    originalPrice: null,
+    category: "סיכות דש",
+    categorySlug: "pins",
+    material: "כסף סטרלינג 925 / ציפוי כסף איכותי עם סוגר מאובטח",
+    dimensions: 'גובה כ-2.2 ס"מ | רוחב כ-2.2 ס"מ',
+    description: 'סיכת דש כסופה בעלת גימור נקי ומכובד של חזית בית המקדש. מתאימה למתנה משמעותית ולענידה באירועים רשמיים וביום-יום.',
+    badge: "חדש בקולקציה ✨",
+    inStock: true,
+    rating: 5.0,
+    reviewsCount: 0,
+    images: [
+      "/images/products/silver_pin_wood.jpg",
+      "/images/products/silver_pin_velvet.jpg",
+      "/images/products/silver_pin_stone.jpg",
+      "/images/products/silver_pin_wide.jpg",
+      "/images/products/pins_pair_wide.jpg"
+    ]
   }
 ];
 
@@ -146,5 +239,7 @@ export const CATEGORIES = [
   { id: "all", name: "כל התכשיטים" },
   { id: "gold", name: "ציפוי זהב 18K" },
   { id: "silver", name: "כסף סטרלינג 925" },
-  { id: "heart", name: "תליוני לב וקדושה" }
+  { id: "heart", name: "תליוני לב וקדושה" },
+  { id: "rings", name: "טבעות" },
+  { id: "pins", name: "סיכות דש" }
 ];

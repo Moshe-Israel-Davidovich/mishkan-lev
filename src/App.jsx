@@ -5,6 +5,7 @@ import { Navbar } from './components/Navbar';
 import { Hero } from './components/Hero';
 import { InfoAccordion } from './components/InfoAccordion';
 import { ProductGallery } from './components/ProductGallery';
+import { PublicFiguresGallery } from './components/PublicFiguresGallery';
 import { DirectContactSection } from './components/DirectContactSection';
 import { Footer } from './components/Footer';
 
@@ -32,6 +33,7 @@ function MainLandingPage() {
       <main id="main-content" tabIndex={-1}>
         <Hero />
         <ProductGallery />
+        <PublicFiguresGallery />
         <InfoAccordion />
         <DirectContactSection />
       </main>

@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Phone, Mail, MapPin, ChevronDown } from 'lucide-react';
+import { Phone, Mail, ChevronDown } from 'lucide-react';
 import { siteConfig } from '../config';
 import { BrandEmblem, ShieldIcon, WhatsAppIcon, AccessibilityIcon } from './Icons';
 import { useAccessibility } from '../context/AccessibilityContext';
@@ -24,7 +24,7 @@ export function Footer({ onOpenLegalDoc }) {
   )}`;
 
   return (
-    <footer id="contact-section" className="site-footer" role="contentinfo">
+    <footer id="site-footer" className="site-footer" role="contentinfo">
       <div className="footer-container">
         
         {/* Brand column */}
@@ -41,7 +41,9 @@ export function Footer({ onOpenLegalDoc }) {
             {siteConfig.brand.businessId ? (
               <span> • ע.מ./ח.פ. {siteConfig.brand.businessId}</span>
             ) : null}
-            <span> • {siteConfig.contact.address}</span>
+            {siteConfig.contact.address ? (
+              <span> • {siteConfig.contact.address}</span>
+            ) : null}
           </div>
           <div className="footer-security-seal">
             <ShieldIcon size={16} />
@@ -63,6 +65,7 @@ export function Footer({ onOpenLegalDoc }) {
           <div className="footer-collapsible-content">
             <ul className="footer-links-list">
               <li><a href="#products-section">קולקציית התכשיטים</a></li>
+              <li><a href="#public-figures-section">אישי ציבור עם הסיכה</a></li>
               <li><a href="#contact-section">הזמנות ויצירת קשר</a></li>
               <li>
                 <button
@@ -183,11 +186,6 @@ export function Footer({ onOpenLegalDoc }) {
               <div className="contact-item">
                 <Mail size={16} className="contact-icon" />
                 <span>{siteConfig.contact.email}</span>
-              </div>
-
-              <div className="contact-item">
-                <MapPin size={16} className="contact-icon" />
-                <span>{siteConfig.contact.address}</span>
               </div>
             </div>
           </div>

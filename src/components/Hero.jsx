@@ -13,7 +13,7 @@ const HERO_SHOWCASE_ITEMS = [
     label: 'כל הקולקציה',
     tag: 'קולקציית ירושלים והמקדש',
     title: 'סדרת תכשיטי משכן לב',
-    price: 'החל מ-₪25 | משלוח לכל הארץ',
+    price: 'החל מ-₪10 | משלוח לכל הארץ',
     img: getImg('collection_all_master.jpg'),
     alt: 'קולקציית תכשיטי בית המקדש וירושלים - כל הפריטים יחד'
   },
@@ -56,6 +56,46 @@ const HERO_SHOWCASE_ITEMS = [
     price: '₪25',
     img: getImg('gold_crown_wood.jpg'),
     alt: 'שרשרת כתר המקדש'
+  },
+  {
+    id: 'gold-ring',
+    targetId: 'product-gold-jerusalem-ring',
+    label: 'טבעת זהב',
+    tag: 'חומות ירושלים ושער המקדש',
+    title: 'טבעת זהב "חומות המקדש"',
+    price: '₪40',
+    img: getImg('gold_ring_wide.jpg'),
+    alt: 'טבעת זהב חומות המקדש'
+  },
+  {
+    id: 'silver-ring',
+    targetId: 'product-silver-jerusalem-ring',
+    label: 'טבעת כסף',
+    tag: 'חומות ירושלים ושער המקדש',
+    title: 'טבעת כסף "חומות המקדש"',
+    price: '₪25',
+    img: getImg('silver_ring_wide.jpg'),
+    alt: 'טבעת כסף חומות המקדש'
+  },
+  {
+    id: 'gold-pin',
+    targetId: 'product-gold-temple-pin',
+    label: 'סיכת זהב',
+    tag: 'סיכת דש לבגד ולחליפה',
+    title: 'סיכת דש זהב "שער המקדש"',
+    price: '₪10',
+    img: getImg('gold_pin_wide.jpg'),
+    alt: 'סיכת דש זהב שער המקדש'
+  },
+  {
+    id: 'silver-pin',
+    targetId: 'product-silver-temple-pin',
+    label: 'סיכת כסף',
+    tag: 'סיכת דש לבגד ולחליפה',
+    title: 'סיכת דש כסף "שער המקדש"',
+    price: '₪10',
+    img: getImg('silver_pin_wide.jpg'),
+    alt: 'סיכת דש כסף שער המקדש'
   }
 ];
 

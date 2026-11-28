@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { Mail, ArrowLeft, Copy, Check } from 'lucide-react';
 import { siteConfig } from '../config';
-import { WhatsAppIcon, BitIcon, ShieldIcon, TruckIcon } from './Icons';
+import { WhatsAppIcon, BitIcon } from './Icons';
 
 export function DirectContactSection() {
   const { contact } = siteConfig;
@@ -105,33 +105,6 @@ export function DirectContactSection() {
             <span className="contact-card-note">נא לציין שם המזמין בהעברה ב-Bit</span>
           </div>
 
-        </div>
-
-        {/* Reassurance Ribbon — מוצג רק למטה בסוף העמוד */}
-        <div className="contact-guarantee-ribbon">
-          <div className="guarantee-item">
-            <ShieldIcon size={22} className="guarantee-icon" />
-            <div className="guarantee-text">
-              <strong>שירות אישי ומסור</strong>
-              <span>מענה מהיר וליווי עד להגעת המשלוח</span>
-            </div>
-          </div>
-
-          <div className="guarantee-item">
-            <BitIcon size={22} className="guarantee-icon" />
-            <div className="guarantee-text">
-              <strong>תשלום ישיר ב-Bit</strong>
-              <span>פשוט, מהיר ומאובטח</span>
-            </div>
-          </div>
-
-          <div className="guarantee-item">
-            <TruckIcon size={22} className="guarantee-icon" />
-            <div className="guarantee-text">
-              <strong>משלוח לכל חלקי הארץ</strong>
-              <span>באריזת שי מכובדת ומהודרת</span>
-            </div>
-          </div>
         </div>
 
       </div>

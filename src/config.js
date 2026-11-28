@@ -14,9 +14,9 @@ const BASE = env.BASE_URL || '/';
 const getImg = (name) => `${BASE}images/products/${name}`;
 
 // ברירות מחדל בטוחות (הערכים מוחלפים אוטומטית מ-.env.local)
-const defaultPhone = "050-1234567";
-const defaultWa = "972501234567";
-const defaultEmail = "contact@mishkan-lev.co.il";
+const defaultPhone = "055-665-6677";
+const defaultWa = "972556656677";
+const defaultEmail = "mishcan.lev@gmail.com";
 
 export const siteConfig = {
   // פרטי המותג הראשיים
@@ -53,7 +53,7 @@ export const siteConfig = {
 
     // כתובת דוא"ל
     email: env.VITE_EMAIL || defaultEmail,
-    address: env.VITE_ADDRESS || "ירושלים, ישראל",
+    address: env.VITE_ADDRESS || "",
 
     // פרטי רכז נגישות
     accessibilityCoordinatorName: env.VITE_A11Y_NAME || "הנהלת משכן לב",
@@ -68,7 +68,7 @@ export const siteConfig = {
     estimatedTime: "3-7 ימי עסקים לכל חלקי הארץ"
   },
 
-  // קטלוג 4 השרשראות — מחירים מוחלטים ואותנטיים
+  // קטלוג התכשיטים — שרשראות, טבעות וסיכות דש
   products: [
     {
       id: "silver-jerusalem-temple",
@@ -117,6 +117,99 @@ export const siteConfig = {
         getImg('gold_crown_sunlight.jpg'),
         getImg('gold_crown_wide.jpg')
       ]
+    },
+    {
+      id: "gold-jerusalem-ring",
+      name: 'טבעת זהב "חומות המקדש"',
+      subtitle: 'טבעת ציפוי זהב 18K בעיצוב חומות ירושלים ושער המקדש',
+      price: 40,
+      images: [
+        getImg('gold_ring_wood.jpg'),
+        getImg('gold_ring_wheat.jpg'),
+        getImg('gold_ring_stone.jpg'),
+        getImg('gold_ring_wide.jpg'),
+        getImg('gold_ring_olive_wide.jpg'),
+        getImg('rings_pair_wide.jpg')
+      ]
+    },
+    {
+      id: "silver-jerusalem-ring",
+      name: 'טבעת כסף "חומות המקדש"',
+      subtitle: 'טבעת כסף בעיצוב חומות ירושלים ושער המקדש',
+      price: 25,
+      images: [
+        getImg('silver_ring_pomegranate.jpg'),
+        getImg('silver_ring_slate.jpg'),
+        getImg('silver_ring_stone.jpg'),
+        getImg('silver_ring_wide.jpg'),
+        getImg('rings_pair_wide.jpg')
+      ]
+    },
+    {
+      id: "gold-temple-pin",
+      name: 'סיכת דש זהב "שער המקדש"',
+      subtitle: 'סיכת חליפה ובגד בציפוי זהב עם תבליט בית המקדש',
+      price: 10,
+      images: [
+        getImg('gold_pin_stone.jpg'),
+        getImg('gold_pin_blossom.jpg'),
+        getImg('gold_pin_cushion.jpg'),
+        getImg('gold_pin_wide.jpg'),
+        getImg('pins_pair_wide.jpg')
+      ]
+    },
+    {
+      id: "silver-temple-pin",
+      name: 'סיכת דש כסף "שער המקדש"',
+      subtitle: 'סיכת חליפה ובגד בגימור כסף עם תבליט בית המקדש',
+      price: 10,
+      images: [
+        getImg('silver_pin_wood.jpg'),
+        getImg('silver_pin_velvet.jpg'),
+        getImg('silver_pin_stone.jpg'),
+        getImg('silver_pin_wide.jpg'),
+        getImg('pins_pair_wide.jpg')
+      ]
+    }
+  ],
+
+  // גלריית "במרחב הציבורי"
+  publicFiguresPinGallery: [
+    {
+      id: "pf-1",
+      img: getImg('pin_public_1.jpg'),
+      label: "חנוך מילביצקי",
+      alt: "חנוך מילביצקי"
+    },
+    {
+      id: "pf-2",
+      img: getImg('pin_public_2.jpg'),
+      label: "יעקב אשר",
+      alt: "יעקב אשר"
+    },
+    {
+      id: "pf-3",
+      img: getImg('pin_public_3.jpg'),
+      label: "איתמר בן גביר",
+      alt: "איתמר בן גביר"
+    },
+    {
+      id: "pf-4",
+      img: getImg('pin_public_4.jpg'),
+      label: "בצלאל סמוטריץ'",
+      alt: "בצלאל סמוטריץ'"
+    },
+    {
+      id: "pf-5",
+      img: getImg('pin_public_5.jpg'),
+      label: "צבי סוכות",
+      alt: "צבי סוכות"
+    },
+    {
+      id: "pf-6",
+      img: getImg('pin_public_6.jpg'),
+      label: "שמחה רוטמן",
+      alt: "שמחה רוטמן"
     }
   ]
 };

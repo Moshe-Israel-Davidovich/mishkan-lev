@@ -76,14 +76,18 @@ export function ProductCard({ product }) {
     }
   };
 
+  const hasPrice = typeof product.price === 'number' && product.price > 0;
+
   // קישור ישיר ל-WhatsApp עם הודעה מוכנה ומדויקת לפריט זה
-  const waMessage = `שלום משכן לב,\nאני מעוניין/ת להזמין את: ${product.name} (${product.subtitle})\nמחיר: ₪${product.price}\n\nאשמח לקבל פרטים לביצוע תשלום ב-Bit ומשלוח. תודה!`;
+  const waPriceLine = hasPrice ? `\nמחיר: ₪${product.price}` : '';
+  const waMessage = `שלום משכן לב,\nאני מעוניין/ת להזמין את: ${product.name} (${product.subtitle})${waPriceLine}\n\nאשמח לקבל פרטים ${hasPrice ? 'לביצוע תשלום ב-Bit ומשלוח' : 'ומחיר להזמנה ב-Bit ומשלוח'}. תודה!`;
   const waUrl = `https://wa.me/${siteConfig.contact.whatsappPhone}?text=${encodeURIComponent(waMessage)}`;
 
   // קישור ישיר למייל עם נושא וגוף הודעה מוכנים להזמנה
+  const mailPriceLine = hasPrice ? `\n• מחיר: ₪${product.price}` : '\n• מחיר: אשמח לעדכון מחיר ופרטים';
   const mailSubject = encodeURIComponent(`הזמנת תכשיט: ${product.name} - משכן לב`);
   const mailBody = encodeURIComponent(
-    `שלום צוות משכן לב,\n\nברצוני להזמין את התכשיט הבא:\n• פריט: ${product.name}\n• דגם: ${product.subtitle}\n• מחיר: ₪${product.price}\n\nפרטים למשלוח:\nשם מלא:\nטלפון:\nכתובת מלאה למשלוח:\n\nתודה רבה!`
+    `שלום צוות משכן לב,\n\nברצוני להזמין את התכשיט הבא:\n• פריט: ${product.name}\n• דגם: ${product.subtitle}${mailPriceLine}\n\nפרטים למשלוח:\nשם מלא:\nטלפון:\nכתובת מלאה למשלוח:\n\nתודה רבה!`
   );
   const mailUrl = `mailto:${siteConfig.contact.email}?subject=${mailSubject}&body=${mailBody}`;
 
@@ -185,7 +189,11 @@ export function ProductCard({ product }) {
         <div className="product-header">
           <h3 className="product-title">{product.name}</h3>
           <div className="product-pricing">
-            <span className="current-price">₪{product.price}</span>
+            {hasPrice ? (
+              <span className="current-price">₪{product.price}</span>
+            ) : (
+              <span className="current-price price-tbd">מחיר יתעדכן</span>
+            )}
           </div>
         </div>
 

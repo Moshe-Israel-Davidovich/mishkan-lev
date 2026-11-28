@@ -42,6 +42,9 @@ export function Navbar() {
             <a href="#products-section" className="nav-link">
               הקולקציה
             </a>
+            <a href="#public-figures-section" className="nav-link nav-link-featured">
+              במרחב הציבורי
+            </a>
             <a href="#contact-section" className="nav-link">
               הזמנה ומשלוחים
             </a>
@@ -89,6 +92,19 @@ export function Navbar() {
           </div>
 
         </div>
+
+        {/* לשוניות ניווט מהיר למובייל — מציגות גישה ישירה לקולקציה ולאישי הציבור */}
+        <nav className="mobile-section-tabs" aria-label="לשוניות ניווט מהיר">
+          <a href="#products-section" className="mobile-tab-pill">
+            הקולקציה
+          </a>
+          <a href="#public-figures-section" className="mobile-tab-pill mobile-tab-highlight">
+            במרחב הציבורי
+          </a>
+          <a href="#contact-section" className="mobile-tab-pill">
+            הזמנה וקשר
+          </a>
+        </nav>
       </header>
     </>
   );
