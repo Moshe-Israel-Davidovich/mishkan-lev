@@ -100,7 +100,7 @@ export function DirectContactSection() {
               title="לחצו להעתקת המספר לתשלום ב-Bit"
             >
               {copiedBit ? <Check size={18} /> : <Copy size={16} />}
-              <span>{copiedBit ? 'המספר הועתק בהצלחה!' : `העתק מספר ל-Bit: ${contact.displayPhone}`}</span>
+              <span>{copiedBit ? 'המספר הועתק בהצלחה!' : 'להעתקת מספר לתשלום ב-Bit'}</span>
             </button>
             <span className="contact-card-note">נא לציין שם המזמין בהעברה ב-Bit</span>
           </div>
