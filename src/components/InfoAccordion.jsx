@@ -62,7 +62,7 @@ export function InfoAccordion() {
                 <div className="step-num-badge">3</div>
                 <div>
                   <strong>משלוח מהיר עד הבית</strong>
-                  <span>התכשיט נארז באריזת שי מכובדת ונשלח אליכם לכל חלקי הארץ.</span>
+                  <span>התכשיט נשלח אליכם לכל חלקי הארץ.</span>
                 </div>
               </div>
             </div>

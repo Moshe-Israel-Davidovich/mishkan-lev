@@ -121,7 +121,7 @@ export const siteConfig = {
     {
       id: "gold-jerusalem-ring",
       name: 'טבעת זהב "חומות המקדש"',
-      subtitle: 'טבעת ציפוי זהב 18K בעיצוב חומות ירושלים ושער המקדש',
+      subtitle: 'טבעת בצבע זהב בעיצוב חומות ירושלים ושער המקדש',
       price: 40,
       images: [
         getImg('gold_ring_wood.jpg'),
@@ -135,7 +135,7 @@ export const siteConfig = {
     {
       id: "silver-jerusalem-ring",
       name: 'טבעת כסף "חומות המקדש"',
-      subtitle: 'טבעת כסף בעיצוב חומות ירושלים ושער המקדש',
+      subtitle: 'טבעת בצבע כסף בעיצוב חומות ירושלים ושער המקדש',
       price: 25,
       images: [
         getImg('silver_ring_pomegranate.jpg'),
@@ -148,7 +148,7 @@ export const siteConfig = {
     {
       id: "gold-temple-pin",
       name: 'סיכת דש זהב "שער המקדש"',
-      subtitle: 'סיכת חליפה ובגד בציפוי זהב עם תבליט בית המקדש',
+      subtitle: 'סיכת חליפה ובגד בצבע זהב עם תבליט בית המקדש',
       price: 10,
       images: [
         getImg('gold_pin_stone.jpg'),
@@ -161,7 +161,7 @@ export const siteConfig = {
     {
       id: "silver-temple-pin",
       name: 'סיכת דש כסף "שער המקדש"',
-      subtitle: 'סיכת חליפה ובגד בגימור כסף עם תבליט בית המקדש',
+      subtitle: 'סיכת חליפה ובגד בצבע כסף עם תבליט בית המקדש',
       price: 10,
       images: [
         getImg('silver_pin_wood.jpg'),

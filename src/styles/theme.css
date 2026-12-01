@@ -1198,6 +1198,7 @@ p, blockquote, li, .hero-description, .section-subtitle, .product-description {
   position: relative;
   width: 100%;
   max-width: 480px;
+  aspect-ratio: 16 / 10;
   border-radius: var(--radius-xl);
   overflow: hidden;
   box-shadow: 0 16px 38px -8px rgba(45, 41, 38, 0.15), 0 4px 12px rgba(197, 160, 89, 0.12);
@@ -1211,6 +1212,7 @@ p, blockquote, li, .hero-description, .section-subtitle, .product-description {
 
 .hero-main-img {
   width: 100%;
+  height: 100%;
   aspect-ratio: 16 / 10;
   object-fit: cover;
   object-position: center center;
@@ -1219,7 +1221,23 @@ p, blockquote, li, .hero-description, .section-subtitle, .product-description {
   transition: transform var(--transition-smooth);
 }
 
-.hero-main-img:hover {
+.hero-slide-img {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transform: scale(1.035);
+  transition: opacity 0.78s cubic-bezier(0.25, 0.8, 0.25, 1), transform 0.9s cubic-bezier(0.25, 0.8, 0.25, 1);
+  pointer-events: none;
+  z-index: 1;
+}
+
+.hero-slide-img.is-active {
+  opacity: 1;
+  transform: scale(1);
+  z-index: 2;
+}
+
+.hero-image-frame:hover .hero-slide-img.is-active {
   transform: scale(1.02);
 }
 
@@ -1492,8 +1510,24 @@ p, blockquote, li, .hero-description, .section-subtitle, .product-description {
   transition: transform var(--transition-smooth);
 }
 
-.product-card:hover .product-image {
-  transform: scale(1.02);
+.product-slide-img {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transform: scale(1.035);
+  transition: opacity 0.72s cubic-bezier(0.25, 0.8, 0.25, 1), transform 0.85s cubic-bezier(0.25, 0.8, 0.25, 1);
+  pointer-events: none;
+  z-index: 1;
+}
+
+.product-slide-img.is-active {
+  opacity: 1;
+  transform: scale(1);
+  z-index: 2;
+}
+
+.product-card:hover .product-slide-img.is-active {
+  transform: scale(1.025);
 }
 
 .carousel-btn {

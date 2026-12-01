@@ -206,17 +206,20 @@ export function Hero() {
             role="region"
             aria-label={`תמונת ${activeItem.title}`}
           >
-            <img
-              key={activeItem.id}
-              src={activeItem.img}
-              alt={activeItem.alt}
-              className="hero-main-img hero-moving-img"
-              loading="eager"
-              fetchPriority="high"
-              decoding="async"
-              width="800"
-              height="600"
-            />
+            {HERO_SHOWCASE_ITEMS.map((item, idx) => (
+              <img
+                key={item.id}
+                src={item.img}
+                alt={idx === activeItemIndex ? item.alt : ''}
+                aria-hidden={idx !== activeItemIndex}
+                className={`hero-main-img hero-slide-img ${idx === activeItemIndex ? 'is-active' : ''}`}
+                loading={idx === 0 ? 'eager' : 'lazy'}
+                fetchPriority={idx === 0 ? 'high' : 'auto'}
+                decoding="async"
+                width="800"
+                height="600"
+              />
+            ))}
           </div>
 
           {/* 2. כפתורי בחירת התכשיט — מחזירים למתחת לתמונה בלבד */}

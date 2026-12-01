@@ -100,16 +100,19 @@ export function ProductCard({ product }) {
         
         {/* תצוגת התמונה הנעה עם אנימציית מעבר חלקה */}
         <div className="carousel-view">
-          <img
-            key={currentImageIndex}
-            src={images[currentImageIndex]}
-            alt={`${product.name} - תצוגה ${currentImageIndex + 1}`}
-            className="product-image moving-image"
-            loading="lazy"
-            decoding="async"
-            width="600"
-            height="600"
-          />
+          {images.map((imgSrc, idx) => (
+            <img
+              key={`${imgSrc}-${idx}`}
+              src={imgSrc}
+              alt={idx === currentImageIndex ? `${product.name} - תצוגה ${idx + 1}` : ''}
+              aria-hidden={idx !== currentImageIndex}
+              className={`product-image product-slide-img ${idx === currentImageIndex ? 'is-active' : ''}`}
+              loading={idx === 0 ? 'eager' : 'lazy'}
+              decoding="async"
+              width="600"
+              height="600"
+            />
+          ))}
 
           {/* חיצי מעבר ידני */}
           {images.length > 1 && (
