@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
-import { ChevronRight, ChevronLeft, Mail, ChevronDown, ChevronUp } from 'lucide-react';
-import { WhatsAppIcon, BitIcon } from './Icons';
+import { ChevronRight, ChevronLeft, ArrowDown } from 'lucide-react';
+import { WhatsAppIcon } from './Icons';
 import { siteConfig } from '../config';
 
 export function ProductCard({ product }) {
@@ -8,8 +8,6 @@ export function ProductCard({ product }) {
   const [isPaused, setIsPaused] = useState(false);
   const [touchStartX, setTouchStartX] = useState(null);
   const [touchStartY, setTouchStartY] = useState(null);
-  const [copiedBit, setCopiedBit] = useState(false);
-  const [isOrderDrawerOpen, setIsOrderDrawerOpen] = useState(false);
 
   const images = product.images && product.images.length > 0
     ? product.images
@@ -68,14 +66,6 @@ export function ProductCard({ product }) {
     setTouchStartY(null);
   };
 
-  const handleCopyBit = () => {
-    if (navigator.clipboard && siteConfig.contact.displayPhone) {
-      navigator.clipboard.writeText(siteConfig.contact.displayPhone);
-      setCopiedBit(true);
-      setTimeout(() => setCopiedBit(false), 2400);
-    }
-  };
-
   const hasPrice = typeof product.price === 'number' && product.price > 0;
 
   // קישור ישיר ל-WhatsApp עם הודעה מוכנה ומדויקת לפריט זה
@@ -83,13 +73,14 @@ export function ProductCard({ product }) {
   const waMessage = `שלום משכן לב,\nאני מעוניין/ת להזמין את: ${product.name} (${product.subtitle})${waPriceLine}\n\nאשמח לקבל פרטים ${hasPrice ? 'לביצוע תשלום ב-Bit ומשלוח' : 'ומחיר להזמנה ב-Bit ומשלוח'}. תודה!`;
   const waUrl = `https://wa.me/${siteConfig.contact.whatsappPhone}?text=${encodeURIComponent(waMessage)}`;
 
-  // קישור ישיר למייל עם נושא וגוף הודעה מוכנים להזמנה
-  const mailPriceLine = hasPrice ? `\n• מחיר: ₪${product.price}` : '\n• מחיר: אשמח לעדכון מחיר ופרטים';
-  const mailSubject = encodeURIComponent(`הזמנת תכשיט: ${product.name} - משכן לב`);
-  const mailBody = encodeURIComponent(
-    `שלום צוות משכן לב,\n\nברצוני להזמין את התכשיט הבא:\n• פריט: ${product.name}\n• דגם: ${product.subtitle}${mailPriceLine}\n\nפרטים למשלוח:\nשם מלא:\nטלפון:\nכתובת מלאה למשלוח:\n\nתודה רבה!`
-  );
-  const mailUrl = `mailto:${siteConfig.contact.email}?subject=${mailSubject}&body=${mailBody}`;
+  const scrollToContact = () => {
+    const el = document.getElementById('contact-section');
+    if (el) {
+      const navOffset = 90;
+      const targetY = el.getBoundingClientRect().top + window.pageYOffset - navOffset;
+      window.scrollTo({ top: Math.max(0, targetY), behavior: 'smooth' });
+    }
+  };
 
   return (
     <article 
@@ -199,7 +190,7 @@ export function ProductCard({ product }) {
 
         <p className="product-subtitle">{product.subtitle}</p>
 
-        {/* כפתורים קומפקטיים ונפתחים בשביל להזמין */}
+        {/* כפתור הזמנה ישיר ב-WhatsApp + קישור עדין לשאר דרכי ההזמנה למטה */}
         <div className="compact-order-bar">
           <a
             href={waUrl}
@@ -214,54 +205,14 @@ export function ProductCard({ product }) {
 
           <button
             type="button"
-            className={`btn-compact-toggle ${isOrderDrawerOpen ? 'active' : ''}`}
-            onClick={() => setIsOrderDrawerOpen(!isOrderDrawerOpen)}
-            aria-expanded={isOrderDrawerOpen}
-            title="אפשרויות תשלום ב-Bit ומייל"
+            className="btn-more-ways"
+            onClick={scrollToContact}
+            title="מעבר לתשלום ב-Bit, דוא&quot;ל ודרכי יצירת קשר נוספות"
           >
-            <BitIcon size={16} />
-            <span>ביט ומייל</span>
-            {isOrderDrawerOpen ? <ChevronUp size={14} /> : <ChevronDown size={14} />}
+            <span>לעוד דרכים</span>
+            <ArrowDown size={13} aria-hidden="true" />
           </button>
         </div>
-
-        {/* מגירת הזמנה נפתחת (Bit ומייל) */}
-        {isOrderDrawerOpen && (
-          <div className="order-drawer-content">
-            <div 
-              className="drawer-bit-box"
-              onClick={handleCopyBit}
-              role="button"
-              tabIndex={0}
-              title="לחצו להעתקת המספר לתשלום ב-Bit"
-            >
-              <BitIcon size={18} className="bit-drawer-icon" />
-              <div className="drawer-bit-text">
-                {copiedBit ? (
-                  <strong className="copied-toast">✅ המספר {siteConfig.contact.displayPhone} הועתק ל-Bit!</strong>
-                ) : (
-                  <>
-                    <span>העברה ב-Bit למספר: <strong>{siteConfig.contact.displayPhone}</strong></span>
-                    <span className="bit-tap-pill">(לחצו להעתקה)</span>
-                  </>
-                )}
-              </div>
-            </div>
-
-            <a
-              href={mailUrl}
-              className="btn-drawer-mail"
-              title={`הזמנה ישירה במייל של ${product.name}`}
-            >
-              <Mail size={16} />
-              <span>הזמנה ישירה בדוא"ל</span>
-            </a>
-
-            <div className="drawer-shipping-hint">
-              <span>משלוח לכל חלקי הארץ באריזת שי מכובדת</span>
-            </div>
-          </div>
-        )}
 
       </div>
 
