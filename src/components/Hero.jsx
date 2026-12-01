@@ -60,42 +60,42 @@ const HERO_SHOWCASE_ITEMS = [
   {
     id: 'gold-ring',
     targetId: 'product-gold-jerusalem-ring',
-    label: 'טבעת זהב',
+    label: 'טבעת בצבע זהב',
     tag: 'חומות ירושלים ושער המקדש',
-    title: 'טבעת זהב "חומות המקדש"',
+    title: 'טבעת בצבע זהב "חומות המקדש"',
     price: '₪40',
     img: getImg('gold_ring_wide.jpg'),
-    alt: 'טבעת זהב חומות המקדש'
+    alt: 'טבעת בצבע זהב חומות המקדש'
   },
   {
     id: 'silver-ring',
     targetId: 'product-silver-jerusalem-ring',
-    label: 'טבעת כסף',
+    label: 'טבעת בצבע כסף',
     tag: 'חומות ירושלים ושער המקדש',
-    title: 'טבעת כסף "חומות המקדש"',
+    title: 'טבעת בצבע כסף "חומות המקדש"',
     price: '₪25',
     img: getImg('silver_ring_wide.jpg'),
-    alt: 'טבעת כסף חומות המקדש'
+    alt: 'טבעת בצבע כסף חומות המקדש'
   },
   {
     id: 'gold-pin',
     targetId: 'product-gold-temple-pin',
-    label: 'סיכת זהב',
+    label: 'סיכה בצבע זהב',
     tag: 'סיכת דש לבגד ולחליפה',
-    title: 'סיכת דש זהב "שער המקדש"',
+    title: 'סיכת דש בצבע זהב "שער המקדש"',
     price: '₪10',
     img: getImg('gold_pin_wide.jpg'),
-    alt: 'סיכת דש זהב שער המקדש'
+    alt: 'סיכת דש בצבע זהב שער המקדש'
   },
   {
     id: 'silver-pin',
     targetId: 'product-silver-temple-pin',
-    label: 'סיכת כסף',
+    label: 'סיכה בצבע כסף',
     tag: 'סיכת דש לבגד ולחליפה',
-    title: 'סיכת דש כסף "שער המקדש"',
+    title: 'סיכת דש בצבע כסף "שער המקדש"',
     price: '₪10',
     img: getImg('silver_pin_wide.jpg'),
-    alt: 'סיכת דש כסף שער המקדש'
+    alt: 'סיכת דש בצבע כסף שער המקדש'
   }
 ];
 

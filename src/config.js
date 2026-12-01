@@ -120,7 +120,7 @@ export const siteConfig = {
     },
     {
       id: "gold-jerusalem-ring",
-      name: 'טבעת זהב "חומות המקדש"',
+      name: 'טבעת בצבע זהב "חומות המקדש"',
       subtitle: 'טבעת בצבע זהב בעיצוב חומות ירושלים ושער המקדש',
       price: 40,
       images: [
@@ -134,7 +134,7 @@ export const siteConfig = {
     },
     {
       id: "silver-jerusalem-ring",
-      name: 'טבעת כסף "חומות המקדש"',
+      name: 'טבעת בצבע כסף "חומות המקדש"',
       subtitle: 'טבעת בצבע כסף בעיצוב חומות ירושלים ושער המקדש',
       price: 25,
       images: [
@@ -147,7 +147,7 @@ export const siteConfig = {
     },
     {
       id: "gold-temple-pin",
-      name: 'סיכת דש זהב "שער המקדש"',
+      name: 'סיכת דש בצבע זהב "שער המקדש"',
       subtitle: 'סיכת חליפה ובגד בצבע זהב עם תבליט בית המקדש',
       price: 10,
       images: [
@@ -160,7 +160,7 @@ export const siteConfig = {
     },
     {
       id: "silver-temple-pin",
-      name: 'סיכת דש כסף "שער המקדש"',
+      name: 'סיכת דש בצבע כסף "שער המקדש"',
       subtitle: 'סיכת חליפה ובגד בצבע כסף עם תבליט בית המקדש',
       price: 10,
       images: [
@@ -178,14 +178,14 @@ export const siteConfig = {
     {
       id: "pf-1",
       img: getImg('pin_public_1.jpg'),
-      label: "חנוך מילביצקי",
-      alt: "חנוך מילביצקי"
+      label: "יותם זמרי",
+      alt: "יותם זמרי"
     },
     {
       id: "pf-2",
       img: getImg('pin_public_2.jpg'),
-      label: "יעקב אשר",
-      alt: "יעקב אשר"
+      label: "הרב יעקב אריאל",
+      alt: "הרב יעקב אריאל"
     },
     {
       id: "pf-3",
